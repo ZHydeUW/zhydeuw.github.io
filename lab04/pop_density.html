@@ -6,11 +6,8 @@
     <title>Interactive Web Mapping</title>
     <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no">
 
-    <!-- Including the Mapbox GL CSS file -->
-    <link href="https://api.mapbox.com/mapbox-gl-js/v2.5.0/mapbox-gl.css" rel="stylesheet">
-
-    <!-- Including the Mapbox GL JS file -->
-    <script src="https://api.mapbox.com/mapbox-gl-js/v2.5.0/mapbox-gl.js"></script>
+    <link href="https://unpkg.com" rel="stylesheet" />
+    <script src="https://unpkg.com"></script>
 
     <style>
         /* CSS styles for heading and paragraphs */
@@ -101,29 +98,28 @@
     <div class='map-overlay' id='legend'></div>
     <script>
         // initialize basemmap
-        mapboxgl.accessToken = 'not-needed';
-        const map = new mapboxgl.Map({
-            container: 'map', // container ID
-            style: {
-                version: 8,
-                sources: {
-                    'carto-light': {
-                        type: 'raster',
-                        tiles: ['https://cartocdn.com{z}/{x}/{y}.png'],
-                        tileSize: 256,
-                        attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
-                    }
-                },
-                layers: [
-                    {
-                        id: 'carto-light-layer',
-                        type: 'raster',
-                        source: 'carto-light'
-                    }
-                ]
-            },
-            zoom: 3, // starting zoom
-            center: [-100, 40] // starting center
+         const map = new maplibregl.Map({
+         container: 'map',
+         style: {
+             version: 8,
+             sources: {
+                 'carto-light': {
+                     type: 'raster',
+                     tiles: ['https://a.basemaps.' + 'cartocdn.com{z}/{x}/{y}.png'],
+                     tileSize: 256,
+                     attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+                 }
+             },
+             layers: [
+                 {
+                     id: 'carto-light-layer',
+                     type: 'raster',
+                     source: 'carto-light'
+                 }
+             ]
+         },
+         zoom: 3,
+         center: [-100, 40]
         });
 
         // load data and add as layer
